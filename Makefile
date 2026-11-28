@@ -54,6 +54,18 @@ install:
 	cd .. && git clone https://github.com/brentharts/openai_math_yang_mills.git
 
 
+# ----------------------------------------- ball glued into the wrapped patch
+# SPECTRE_BALL_CYLINDER.md.  Needs shapely and the sibling clone ../hexasphere (make install_ball).
+install_ball:
+	cd .. && git clone https://github.com/brentharts/hexasphere.git
+	$(PYTHON) -m pip install shapely
+
+ball-cylinder:
+	$(PYTHON) spectre_tiles_cylinder.py --theta 433.4 --out ball_cylinder_figs/cylinder_433.png
+	$(PYTHON) ball_cylinder_figures.py
+	$(PYTHON) ball_field_matching.py
+
+
 facts:
 	PYTHONPATH=../CICY $(PYTHON) spectrefacts.py --selftest
 	$(PYTHON) monotilefacts.py --selftest

@@ -1,5 +1,62 @@
 # spectre — the Spectre and the Hat: exact arithmetic, torsion on the Hat lattice, diffraction
 
+## New: the wrapped patch, its first pentagon, and a Hat Trick ball glued into it
+
+*Working notes with every number marked computed / derived / open: [`SPECTRE_BALL_CYLINDER.md`](SPECTRE_BALL_CYLINDER.md).*
+
+![The k=3 patch wrapped to 433.4 degrees; the first enclosed pentagonal gap](ball_cylinder_figs/cylinder_433.png)
+
+**The wrap.** Bend the k = 3 spectre patch (559 tiles, width W) about its vertical axis so that W covers a total angle θ
+(this is the `SIMPLE_DEFORM` bend of `spectre_tiles_blender.py`, rewritten in matplotlib: a cylinder of radius R = W/θ).
+Past 360° the patch overlaps itself and the cylinder is covered by layers of tiles. Sweeping θ, enclosed gaps appear in
+the union of the tiles as the lobes of the star-shaped patch close on each other. The first one with five corners is born
+at **θ\* = 433.197°** (circumference 70.78, R = 11.27). It is a flat, skewed pentagon with corner angles
+**120°, 90°, 120°, 90°, 120°**; three of its corners coincide with tile vertices. Later windows (≈ 550°, 615–645°,
+794–808°, 825–834°, 892–896°) give pentagons with angles in {90°, 120°, 150°}, but they are slivers.
+
+![The Hat Trick ball glued into the gap, two views](ball_cylinder_figs/glue_3d.png)
+
+**The glued object.** The Hat Trick ball ([`hexasphere`](https://github.com/brentharts/hexasphere): 60 hats + 12 pentagons) has
+pentagon panels of the same size as this gap (scale ρ = 4.20; area ratio gap : face = 0.9999 at θ\*, drifting away for larger θ,
+unexplained). One pentagon face plugs the gap, the ball resting on the outside of the cylinder; the seam is red. The face
+has 108.99° corners and the gap 120°/90°, so the ball has to bend. Three attachments are compared: **rigid**,
+**global** (one linear map of the whole ball) and **local** (the five corner displacements interpolated over the face and
+faded out over 50° of arc, so only the neighbourhood of the seam bends and the corners match exactly).
+
+![Strain of the three attachments](ball_cylinder_figs/glue_compare.png)
+
+**Curvature ledger.** Gluing ball-minus-face to cylinder-minus-gap gives a cylinder with a bubble (χ = 0, total
+curvature 0). The five seam corners become saddle points of curvature α_i + 108.99° − 360° = −131° at the 120° corners and
+−161° at the 90° corners, summing to −715.05°, which exactly cancels the ball's remaining positive curvature
+(720° − 4.95°). In the exact flat model of the ball (120° pentagon) the same ledger reads −660° = −(720° − 60°).
+The skew of the pentagon decides how that debt is split among the corners.
+
+![Flows between the ball and the cylinder](ball_cylinder_figs/glue_flow.png)
+
+**Flows.** Left: displacement of each ball point from the rigid to the glued position (a swirl around the face, largest next
+to the seam). Middle: the ball's under-side as a height field over the cylinder with the downhill direction. Right: nearest-point
+projection of the ball's under-side onto the surface. These are displacement and projection fields, not fluid velocities.
+
+![Field matching between the ball face outline and the gap](ball_cylinder_figs/field_matching.png)
+
+**Connection to Koch et al. (2017).** The picture (an interface between two domains, cut into air-tight patches, each fitted
+by a parametric surface whose control points are design variables, wireframe first and interior after) is that of the
+topology-to-shape transition of Koch, Papoutsis-Kiachagias and Giannakoglou for adjoint level-set optimisation of internal
+flows: [Computers & Fluids (2017), doi:10.1016/j.compfluid.2017.04.001](https://doi.org/10.1016/j.compfluid.2017.04.001) (2D) and
+[EUROGEN 2017](http://velos0.ltt.mech.ntua.gr/research/confs/3_143.pdf) (3D). We borrow their *field matching* score, the mismatch of
+the signed-distance fields of the target interface and of the fitted one, to measure the seam: J_FM = 2.5·10⁻³ (rigid),
+1.0·10⁻³ (global), 0 (local, exact by construction). The physics differs (they optimise Navier–Stokes flow; nothing here is
+a fluid), so this is an analogy plus one borrowed tool. A control-point (lattice or NURBS) bend that minimises strain plus J_FM,
+in place of the radial extension used here, is the obvious next step and is **not done**. See §7 of the notes.
+
+    make install_ball       # shapely and the sibling clone ../hexasphere
+    make ball-cylinder      # rebuilds ball_cylinder_figs/
+
+Scripts: `spectre_tiles_cylinder.py` (wrap, gap detection, `--first 360 900`), `spectre_ball_glue.py` (the three attachments, strain),
+`spectre_cylinder_pentagon.py`, `ball_cylinder_figures.py`, `ball_field_matching.py`.
+
+---
+
 The **Spectre** is the chiral aperiodic monotile of Smith, Myers, Kaplan and
 Goodman-Strauss. This repository computes what its substitution system
 *determines*, exactly: the inflation factor, the spectrum of the 9×9
