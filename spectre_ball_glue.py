@@ -222,11 +222,13 @@ def spherical_angles(Q):
 
 
 def planar_angles(Q):
+    """interior angles (deg) of the planar polygon Q, corners in counter-clockwise order (reflex angles > 180 allowed)"""
     out = []
     n = len(Q)
     for i in range(n):
-        a, b, c = Q[i - 1] - Q[i], Q[(i + 1) % n] - Q[i], None
-        out.append(math.degrees(math.acos(np.clip(a @ b / np.linalg.norm(a) / np.linalg.norm(b), -1, 1))))
+        a, b = Q[i - 1] - Q[i], Q[(i + 1) % n] - Q[i]
+        ang = math.degrees(math.atan2(b[0] * a[1] - b[1] * a[0], a @ b))   # CCW angle from the next edge to the previous one
+        out.append(ang % 360.0)
     return np.array(out)
 
 
