@@ -24,8 +24,8 @@ _here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _here)
 import spectre_tiles_cylinder as cyl
 import spectre_cylinder_pentagon as scp
-from hexasphere.hattrick import plot as htplot
-
+sys.path.append( '../hexasphere/src' )
+from hexasphere.hattrick import plot as htplot  ## https://github.com/brentharts/hexasphere.git
 
 # ------------------------------------------------------------------ ball mesh ----
 def _tri_sub(a, b, c, n):
