@@ -143,7 +143,8 @@ biharmonic extension of the corner displacements would remove them; I have not d
   (some sides 0.03–0.3, areas 0.19–0.92). The first pentagon is the only one with all sides of order one.
   Their seam ledger works the same way (Σκ = −715.05° whatever the corners are) but the ball would have to be
   strained much more.
-* The surface is the k = 3 patch; the gap and its angles may change with k (not tested).
+* **[computed, `spectre_gap_by_k.py`]** The first pentagonal gap depends on k. k = 2: 371.357°, corners 90/240/30/120/60 (reflex). k = 3: 433.197°, 120/90/120/90/120 (convex). k = 4: a sliver (side 0.014) at 362.481°, then 413.25°, 120/120/90/120/90. k = 5: 371.458°, 60/120/150/120/90. The 120/90/120/90/120 pentagon recurs at k = 3, 4 (425.25°) and 5 (377.5°) but is the first gap only at k = 3. Corner angles are always multiples of 30°. Sweep steps 0.25° (0.5° for k = 5), so a window narrower than the step can be missed.
+* The glued ball and the strain tables are for the k = 3 gap only.
 
 ## 7. Relation to Koch et al. (2017)
 

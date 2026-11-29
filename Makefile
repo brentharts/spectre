@@ -257,3 +257,6 @@ d:
 #.PHONY: facts boundary-proof atlas lean readme figures paper check paper-clean \
 #        install_lean install_lean_tarball install_lean_deps \
 #        lean_env uninstall_lean
+
+gap-by-k:
+	python3 spectre_gap_by_k.py

@@ -10,7 +10,7 @@
 (this is the `SIMPLE_DEFORM` bend of `spectre_tiles_blender.py`, rewritten in matplotlib: a cylinder of radius R = W/θ).
 Past 360° the patch overlaps itself and the cylinder is covered by layers of tiles. Sweeping θ, enclosed gaps appear in
 the union of the tiles as the lobes of the star-shaped patch close on each other. The first one with five corners is born
-at **θ\* = 433.197°** (circumference 70.78, R = 11.27). It is a flat, skewed pentagon with corner angles
+at **θ\* = 433.197°** (circumference 70.78, R = 11.27; this is the k = 3 patch, other k have a different first gap, see `spectre_gap_by_k.py`). It is a flat, skewed pentagon with corner angles
 **120°, 90°, 120°, 90°, 120°**; three of its corners coincide with tile vertices. Later windows (≈ 550°, 615–645°,
 794–808°, 825–834°, 892–896°) give pentagons with angles in {90°, 120°, 150°}, but they are slivers.
 
