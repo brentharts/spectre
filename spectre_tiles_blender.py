@@ -28,9 +28,11 @@ OPTIONS:
 _thisdir = os.path.split(os.path.abspath(__file__))[0]
 if _thisdir not in sys.path: sys.path.insert(0,_thisdir)
 
+_import_knot_libs = '--knotlibs' in sys.argv
 knotoid = None
 def try_install_knotoid():
 	global knotoid
+	if not _import_knot_libs: return
 	path = os.path.join(_thisdir, 'Knoto-ID')
 	if not os.path.isdir(path):
 		cmd = ['git', 'clone', '--depth', '1', 'https://github.com/brentharts/Knoto-ID.git']
@@ -42,6 +44,7 @@ def try_install_knotoid():
 knotid = None
 def try_install_knotid():
 	global knotid
+	if not _import_knot_libs: return
 	path = os.path.join(_thisdir, 'pyknotid')
 	if not os.path.isdir(path):
 		cmd = ['git', 'clone', '--depth', '1', 'https://github.com/brentharts/pyknotid.git']
@@ -2409,17 +2412,18 @@ if __name__ == '__main__':
 			spectre_layers.append(o)
 			layer_names.append('iteration:%s\ntiles:%s\nmystics:%s' % (i, o['num_tiles'], len(o['mystics'])))
 
-			o['gpencil'].location.y = Y
-			for me in o['meshes']:
-				if not me.parent:
-					me.parent = o['gpencil']
-					if me.tile_mystic and me.tile_flip:
-						me.location.y += 14
-						me.modifiers['solid'].thickness = 15
-					else:
-						me.location.y += 0.5
+			if o['gpencil']:
+				o['gpencil'].location.y = Y
+				for me in o['meshes']:
+					if not me.parent:
+						me.parent = o['gpencil']
+						if me.tile_mystic and me.tile_flip:
+							me.location.y += 14
+							me.modifiers['solid'].thickness = 15
+						else:
+							me.location.y += 0.5
 			Y -= ystep
-			if GLOBALS['gpen-smooth']:
+			if GLOBALS['gpen-smooth'] and o['gpencil']:
 				mod = o['gpencil'].grease_pencil_modifiers.new(name='subdiv', type="GP_SUBDIV")
 				mod.level = 2
 				mod = o['gpencil'].grease_pencil_modifiers.new(name='subdiv', type="GP_SMOOTH")

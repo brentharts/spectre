@@ -260,3 +260,12 @@ d:
 
 gap-by-k:
 	python3 spectre_gap_by_k.py
+
+
+blender:
+	## note: line 234 of spectre.py, the default rotation is 30deg
+	##       def buildSpectreTiles(n_ITERATIONS,edge_a,edge_b, rotation=30):
+	#python3 spectre_tiles_blender.py --iterations=1,2,3 --rotation=270
+	#python3 spectre_tiles_blender.py --iterations=1,2 --a=1 --b=0
+	python3 spectre_tiles_blender.py --iterations=1,2,3
+
