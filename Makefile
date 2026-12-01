@@ -65,6 +65,13 @@ ball-cylinder:
 	$(PYTHON) ball_cylinder_figures.py
 	$(PYTHON) ball_field_matching.py
 
+# ------------------------------------------- overlaps of consecutive levels
+# OVERLAP.md.  Needs shapely.  Rebuilds overlap_figs/ (steps 1..4, i.e. up to level 5; about 10 s).
+overlap:
+	$(PYTHON) spectre_overlap.py --levels 4
+
+overlap-offset:
+	$(PYTHON) spectre_overlap_offset.py
 
 facts:
 	PYTHONPATH=../CICY $(PYTHON) spectrefacts.py --selftest
